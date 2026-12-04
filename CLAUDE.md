@@ -16,7 +16,7 @@ Read BRIEF.md first: it is the source of truth for scope, design and status. TOD
 
 ## Publishing
 
-Proposed, to confirm with Vincent in the first session (it is the convention in his `ai-program-site` repo): after a change is verified, commit with a plain-English message and push to `main`; the Pages workflow deploys it. No pull requests unless he asks.
+Confirmed by Vincent on 2026-12-03: after a change is verified, commit with a plain-English message and push to `main`; the Pages workflow deploys it. No pull requests unless he asks.
 
 Before pushing: the build must pass, and the affected page must be checked in a browser at desktop and phone widths with no console errors.
 
@@ -34,9 +34,16 @@ Keep the tokens and typefaces in BRIEF section 3. No new colours, fonts or motio
 - Accessibility is WCAG 2.1 AA; every gesture and camera feature has a mouse, keyboard and touch equivalent; reduced motion is honoured.
 - Hand control stays opt-in, and the page states that video stays on the device.
 
+## Running it locally
+
+`npm install` once, then `npm run dev` and open http://localhost:4321/nova-starfield/ (the address includes `/nova-starfield` because that is where GitHub Pages serves it). `npm run build` must pass before every push. The live preview is https://vrcalip-pixel.github.io/nova-starfield/ .
+
 ## Known traps
 
+- Pages change without a full reload (Astro client router). Scripts in `src/scripts` run once and stay alive; code that must run on every page belongs in `initPage()` in `pages.js`. Elements inside the swapped page content lose any listener attached directly to them, which is why `app.js` uses one click listener on the document. Forms handled in script need `data-astro-reload` or the router may submit them itself.
+- Every internal link and asset path must go through `url()` (`src/lib/url.ts`) or `hrefFor()` (`state.js`), or it breaks under `/nova-starfield/`.
+
 - `window.claude.use(...)` only exists inside claude.ai artifacts. In this repo it is always undefined, so the agents run their scripted fallback until a real backend replaces it.
-- The hand-control code has never been executed. Test it on a real HTTPS origin before trusting any of it. Load the MediaPipe runtime from this site, as `ai-program-site` does, not from a CDN.
+- Hand control: on the live site the MediaPipe runtime loads from this site, the model loads and a detection frame runs (checked 2026-12-03). The camera and gesture loop has still never been tried with a real hand; do not describe it as working until Vincent has tried it.
 - A video element used for tracking must not be `display:none`, or frames stop decoding.
 - Audio may only start from a click.

@@ -2,25 +2,30 @@
 
 Things only Vincent can answer or do. Remove each line once it is settled, and record the answer in BRIEF.md.
 
-## Blocking the first build
+## To review on the live preview
 
-- [ ] Confirm the stack: Astro on GitHub Pages, as in `ai-program-site`? (Recommended in BRIEF section 5.)
-- [ ] Confirm the publishing convention: push straight to `main` and review on the live site?
-- [ ] Repository name and visibility (suggested: `nova-starfield`; public is required for free GitHub Pages on a personal account unless the plan includes private Pages).
-- [ ] Point novastarfield.io at GitHub Pages (DNS at Namecheap). Is auto-renew on?
+The port is live at https://vrcalip-pixel.github.io/nova-starfield/ . Things only a person can check:
+
+- [ ] Look through every page at desktop and phone widths and say what differs from the prototype in a way he does not like.
+- [ ] Try hand control with a real camera: home page, press Experience, then Hand control, allow the camera. Does the ring follow a pointing finger, does holding still select, does a fist grab the sky? (The tracking software loads and runs on the live site; nobody has yet tried it with a hand.)
+- [ ] Listen to the Experience music and say what to change.
+
+## Domain
+
+- [ ] Is auto-renew on for novastarfield.io at Namecheap? (Registered 2026-11-16 for one year.)
+- [ ] When the preview looks right: point novastarfield.io at GitHub Pages. Claude gives the Namecheap steps and changes `astro.config.mjs` (see the comment there).
 
 ## Content
 
 - [ ] Who is the first audience: educators, working professionals or institutions?
 - [ ] The real first course (title, length, price or free). The eight in the prototype are placeholders.
-- [ ] Real membership tiers and prices, or remove Membership until decided.
+- [ ] Real membership tiers and prices, or remove Membership until decided. (The prototype's "Most popular" label on Navigator was changed to "Full access": nothing can be most popular before there are members.)
 - [ ] Is "A companion to the AI Academy, founded by Dr. Vincent Calip" the wording he wants on The school page?
 
 ## Assets
 
 - [ ] Where is the Nova character he designed in Claude Code? (Folder, repo or file.) He wants to try it in the hero.
 - [ ] Hero video or imagery from Higgsfield: add credits and generate, or stay with the coded galaxy?
-- [ ] Listen to the Experience music and say what to change.
 
 ## Product decisions
 

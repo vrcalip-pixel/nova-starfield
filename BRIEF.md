@@ -20,6 +20,18 @@ Domain: **novastarfield.io** (registered at Namecheap, 2026-11-16, one year). No
 
 Business status: the legal entity (LLC or nonprofit) is **not decided or formed yet**. Nothing may be sold, and no live Stripe keys may be used, until Vincent says the entity, bank account and Stripe account exist.
 
+## 1a. Decisions settled (2026-12-03 kickoff)
+
+- **Stack:** Astro, deployed to GitHub Pages by a GitHub Actions workflow on every push to `main`.
+- **Publishing:** push straight to `main`; Vincent reviews on the live site. Exceptions in CLAUDE.md still apply.
+- **Repository:** stays `vrcalip-pixel/nova-starfield`, public.
+- **Domain:** novastarfield.io is **not** pointed at the site yet, on purpose. Review happens at https://vrcalip-pixel.github.io/nova-starfield/ ; the domain is switched once the port is approved.
+- **Local copy:** `C:\Users\vrcal\Desktop\nova-starfield`.
+
+## 1b. Where the site stands
+
+The prototype has been ported to a real site (first milestone, 2026-12-03). See section 7 for the code map and PROGRESS.md for what was and was not verified. Section 2 below describes the prototype, which is kept unchanged in `prototype/` as the reference.
+
 ## 2. Where the prototype stands
 
 `prototype/index.html` is version 4 of the prototype: one self-contained HTML file (about 800 lines; CSS and JS inline, Google Fonts only). It was built and published as a private claude.ai artifact:
@@ -91,8 +103,8 @@ Vincent's general taste, from his other work: editorial and authoritative over p
 
 Recommendation, not yet agreed with Vincent:
 
-- **Stack:** Astro with content collections, deployed to GitHub Pages by a GitHub Actions workflow, custom domain novastarfield.io. This mirrors `vrcalip-pixel/ai-program-site`, which Vincent already runs, including self-hosting the MediaPipe runtime (`scripts/copy-mediapipe.mjs`).
-- **First milestone:** port the prototype faithfully. Split the single file into a layout, a sky module (canvas), a story component, page routes and content files for courses and posts. Real URLs instead of hash routing.
+- **Stack (agreed, see 1a):** Astro with content collections, deployed to GitHub Pages by a GitHub Actions workflow, custom domain novastarfield.io. This mirrors `vrcalip-pixel/ai-program-site`, which Vincent already runs, including self-hosting the MediaPipe runtime (`scripts/copy-mediapipe.mjs`).
+- **First milestone (done 2026-12-03):** port the prototype faithfully. Split the single file into a layout, a sky module (canvas), a story component, page routes and content files for courses and posts. Real URLs instead of hash routing.
 - **Second milestone:** a waitlist. Replace the newsletter mock with a real email service so the site can collect sign-ups before anything is sold.
 - **Then:** hand control tested on the real domain; Nova character in the hero if the asset is found; hero video if Higgsfield credits are added.
 - **Agents:** replace the claude.ai capabilities with a real backend. Vincent has a Voiceflow account; a small serverless proxy (for example a Cloudflare Worker) calling a model API is the alternative. Never put an API key in client code.
@@ -113,3 +125,27 @@ All in `prototype/index.html`, inside one `<script>` block, in this order:
 9. Experience: `audioStart()`, `audioStop()`, `setExp()`
 10. Hand control: `OneEuro`, `hfStart()`, `hfStop()`, `hfTick()`
 11. Init, then the claude.ai capability hookups
+
+## 7. Map of the site code
+
+| Where | What |
+|---|---|
+| `src/layouts/Base.astro` | The one layout: sky canvas, navigation, footer, cart drawer, checkout mock, chat dock, Experience bar. Parts marked `transition:persist` stay alive between pages |
+| `src/pages/*.astro` | One file per page: `index` (home scroll story), `academy`, `skills`, `trainings`, `journal`, `newsletter`, `membership`, `about`, `404` |
+| `src/components/Split.astro` | Headline with the word-by-word reveal; `*word*` gives the serif italic accent |
+| `src/data/courses.json` | The (sample) course catalog |
+| `src/data/site.js` | All other sample content: tracks, skills, story panels, constellation shapes, sessions, updates, tiers, the two guides |
+| `src/content/posts/*.md` | Journal posts, one Markdown file each |
+| `src/styles/global.css` | The prototype's stylesheet, plus a short block of additions at the end |
+| `src/scripts/app.js` | Browser entry point: one click listener for the whole site, and what runs on each page change |
+| `src/scripts/sky.js` | The sky canvas and the single animation loop (prototype map item 8) |
+| `src/scripts/agent.js` | Avatars and chat with scripted replies (items 6 and 7) |
+| `src/scripts/cart.js` | Cart and mock checkout (item 4) |
+| `src/scripts/pages.js` | Academy filters, Skills star map and pathways, Journal pop-ups, newsletter form (items 3 to 5) |
+| `src/scripts/experience.js` | Experience mode and its music (item 9) |
+| `src/scripts/hands.js` | Hand control (item 10) |
+| `src/scripts/state.js` | Shared helpers, pointer and sky-drag state, page navigation |
+| `scripts/copy-mediapipe.mjs` | Copies the hand-tracking runtime into the site before each build |
+| `.github/workflows/deploy.yml` | Builds and publishes to GitHub Pages on every push to `main` |
+
+How pages change: Astro's client router swaps the page content without a full reload, so the browser scripts load once and keep running. That is why the galaxy, the cart, the open chat and the Experience music carry on from page to page. Anything that must run on every page goes in `initPage()` in `pages.js`.

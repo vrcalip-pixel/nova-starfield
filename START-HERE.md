@@ -26,5 +26,7 @@ Continue the Nova Starfield website in vrcalip-pixel/nova-starfield. Read CLAUDE
 ## Where things are
 
 - Repository: https://github.com/vrcalip-pixel/nova-starfield
+- Live preview: https://vrcalip-pixel.github.io/nova-starfield/
 - Domain: novastarfield.io (not yet pointed at this site)
+- Local copy: `C:\Users\vrcal\Desktop\nova-starfield`
 - Prototype preview (private claude.ai artifact): https://claude.ai/artifact/LRtMmJch8JGHL48jdBjXp2

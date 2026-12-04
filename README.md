@@ -2,7 +2,11 @@
 
 An online school for people who work alongside AI. Domain: novastarfield.io.
 
-This repository currently holds the handoff from the claude.ai prototype:
+Live preview: https://vrcalip-pixel.github.io/nova-starfield/ (all content is sample content).
+
+The site is built with Astro (`src/`) and published to GitHub Pages on every push to `main`. To run it on your own computer: `npm install`, then `npm run dev`, then open http://localhost:4321/nova-starfield/ .
+
+Project documents:
 
 - `START-HERE.md`: the prompts for opening a Claude Code session.
 - `BRIEF.md`: project overview, status and design direction.
