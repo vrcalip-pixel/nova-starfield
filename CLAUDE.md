@@ -1,6 +1,11 @@
 # Working agreements for this repository
 
-Read BRIEF.md first: it is the source of truth for scope, design and status. TODO.md lists what only Vincent can answer. `prototype/index.html` is the reference implementation to port; do not edit it, so there is always a known-good version to compare against.
+Read BRIEF.md first: it is the source of truth for scope, design and status. TODO.md lists what only Vincent can answer. PROGRESS.md is the running log of what has been done and what comes next. `prototype/index.html` is the reference implementation to port; do not edit it, so there is always a known-good version to compare against.
+
+## Every session
+
+- Start by reading PROGRESS.md so you know where the last session stopped.
+- End by adding a dated entry at the top of PROGRESS.md (what changed, what was verified, what is next), updating TODO.md, and recording any settled decision in BRIEF.md. Then commit and push. This is how the next session, which starts with no memory of this one, picks up the work.
 
 ## How Vincent works
 
