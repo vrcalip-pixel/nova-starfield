@@ -1,2 +1,12 @@
-# nova-starfield
-Nova Starfield: an online school for people who workalongside AI
+# Nova Starfield
+
+An online school for people who work alongside AI. Domain: novastarfield.io.
+
+This repository currently holds the handoff from the claude.ai prototype:
+
+- `BRIEF.md`: project overview, status and design direction. Start here.
+- `CLAUDE.md`: working agreements for Claude Code.
+- `TODO.md`: open questions for Vincent.
+- `prototype/index.html`: version 4 of the prototype, kept as the reference to port from. Open it in a browser to see it.
+
+All course content in the prototype is sample content, and nothing is for sale yet.
