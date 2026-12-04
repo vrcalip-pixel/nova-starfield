@@ -165,8 +165,11 @@ export function initSky() {
   cv = $('#cosmos'); cx = cv.getContext('2d');
   addEventListener('resize', size);
   // Drag the sky with the mouse (home page only, and never when the press starts on a control).
+  // Touch: a sideways swipe on the hero or the closing galaxy grabs the sky (up-and-down still scrolls
+  // the page; see `touch-action` in global.css). Keyboard: Shift + arrow keys, below.
   addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'mouse' || e.button !== 0 || view() !== 'home') return;
+    if (view() !== 'home' || !e.target.closest) return;
+    if (e.pointerType === 'mouse' ? e.button !== 0 : !e.target.closest('.hero,.cta')) return;
     if (e.target.closest('a,button,input,textarea,select,label,.agent,.drawer,.modal,header,.xbar')) return;
     drag = { x: e.clientX, y: e.clientY, px: pan.x, py: pan.y, moved: false }; recentering = false;
   });
@@ -175,9 +178,18 @@ export function initSky() {
     if (drag) {
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (!drag.moved && Math.hypot(dx, dy) > 6) { drag.moved = true; document.body.classList.add('dragging'); getSelection()?.removeAllRanges(); }
-      if (drag.moved) { pan.vx = e.movementX || 0; pan.vy = e.movementY || 0; pan.x = drag.px + dx; pan.y = drag.py + dy; }
+      if (drag.moved) { pan.vx = e.clientX - (drag.lx ?? e.clientX); pan.vy = e.clientY - (drag.ly ?? e.clientY); drag.lx = e.clientX; drag.ly = e.clientY; pan.x = drag.px + dx; pan.y = drag.py + dy; }
     }
   });
-  addEventListener('pointerup', () => { drag = null; document.body.classList.remove('dragging'); });
+  const endDrag = () => { drag = null; document.body.classList.remove('dragging'); };
+  addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
+  // Keyboard equivalent of dragging: Shift + arrow keys nudge the sky, with the same glide as a drag.
+  addEventListener('keydown', (e) => {
+    if (!e.shiftKey || e.ctrlKey || e.altKey || e.metaKey || view() !== 'home') return;
+    const d = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!d) return;
+    if (e.target.closest?.('input,textarea,select,[contenteditable],.agent,.drawer,.modal')) return;
+    e.preventDefault(); recentering = false;
+    if (reduce) { pan.x += d[0] * 60; pan.y += d[1] * 60; } else { pan.vx += d[0] * 9; pan.vy += d[1] * 9; }
+  });
   size(); frame();
 }

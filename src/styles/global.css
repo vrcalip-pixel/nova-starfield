@@ -223,3 +223,5 @@ footer a{color:var(--mute);text-decoration:none;display:block;padding:4px 0}foot
 .skip:focus{left:12px}
 .postbody p{max-width:none}
 @media(prefers-reduced-motion:reduce){.w>span{transform:none}.rv{opacity:1;transform:none}.duo figure{transform:none}}
+/* Touch: up-and-down still scrolls the page here; a sideways swipe is handed to the sky (sky.js). */
+.hero,.cta{touch-action:pan-y}

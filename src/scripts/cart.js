@@ -26,7 +26,7 @@ export function renderCart() {
 
 let lastFocus = null;
 export const openCart = () => { lastFocus = document.activeElement; $('#drawer').classList.add('on'); $('#scrim').classList.add('on'); $('#cartClose').focus(); };
-export const closeAll = () => { ['#drawer', '#scrim', '#payModal', '#postModal'].forEach((s) => $(s).classList.remove('on')); if (lastFocus && document.contains(lastFocus)) lastFocus.focus(); lastFocus = null; };
+export const closeAll = () => { ['#drawer', '#scrim', '#payModal', '#postModal'].forEach((s) => $(s).classList.remove('on')); document.activeElement?.closest?.('.drawer,.modal')?.blur(); if (lastFocus && document.contains(lastFocus)) lastFocus.focus(); lastFocus = null; };
 export const openModal = (sel) => { if (!lastFocus) lastFocus = document.activeElement; $(sel).classList.add('on'); $('#scrim').classList.add('on'); $(sel).querySelector('input:not([readonly]),button')?.focus(); };
 
 function checkout() {
@@ -52,6 +52,15 @@ function checkout() {
 // The drawer and modals stay in the page between navigations, so these are wired once.
 export function initCart() {
   $('#cartClose').onclick = closeAll; $('#scrim').onclick = closeAll; $('#checkout').onclick = checkout;
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAll();
+    // While the cart or a pop-up is open, Tab stays inside it instead of wandering to the page behind.
+    if (e.key !== 'Tab') return;
+    const box = ['#payModal', '#postModal', '#drawer'].map($).find((el) => el.classList.contains('on')); if (!box) return;
+    const items = [...box.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter((el) => el.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1], inside = box.contains(document.activeElement);
+    if (e.shiftKey ? !inside || document.activeElement === first : !inside || document.activeElement === last) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+  });
   renderCart();
 }

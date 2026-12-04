@@ -9,6 +9,7 @@ The port is live at https://vrcalip-pixel.github.io/nova-starfield/ . Things onl
 - [ ] Look through every page at desktop and phone widths and say what differs from the prototype in a way he does not like.
 - [ ] Try hand control with a real camera: home page, press Experience, then Hand control, allow the camera. Does the ring follow a pointing finger, does holding still select, does a fist grab the sky? (The tracking software loads and runs on the live site; nobody has yet tried it with a hand.)
 - [ ] Listen to the Experience music and say what to change.
+- [ ] On a real phone or tablet: on the home page, swipe sideways across the galaxy. Does the sky move, and does normal up-and-down scrolling still feel right?
 
 ## Domain
 

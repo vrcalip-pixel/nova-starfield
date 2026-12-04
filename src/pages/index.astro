@@ -19,7 +19,7 @@ const ticker = Object.entries(SKILLS).map(([k, [n]]) => {
       <Split tag="h1" text="A new kind of school for people who *think* *with* machines." />
       <p>Courses, live trainings and skill pathways for the age of human and machine intelligence. You set the direction. The AI helps you get there.</p>
       <form class="heroask" id="heroAsk" data-astro-reload><input id="heroIn" placeholder="Tell Nova what you want to learn" aria-label="Tell Nova what you want to learn"><button class="btn p" type="submit">Chart my path</button></form>
-      <div class="xrow"><button class="btn xbtn" id="xBtn" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="xLbl">Experience</span></button><span class="note" style="color:#d6d2ea">Sound, light and shooting stars. Drag the sky to explore.</span></div>
+      <div class="xrow"><button class="btn xbtn" id="xBtn" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="xLbl">Experience</span></button><span class="note" style="color:#d6d2ea">Sound, light and shooting stars. Drag the sky to explore, or hold Shift and press the arrow keys.</span></div>
     </div>
     <div class="marq" aria-hidden="true"><div id="marq">{[0, 1].map(() => ticker.map((t) => <span class="tk"><b>{t.sym}</b><span>{t.n}</span><span>{t.count} course{t.count > 1 ? 's' : ''}</span><em>{t.from}</em></span>))}</div></div>
   </section>

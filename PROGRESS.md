@@ -15,8 +15,12 @@ The running record of what has been done and what comes next. Every session read
   - Small accessibility additions: skip link, current-page marking in the navigation, focus moves into the cart and pop-ups and back, reduced motion shows headlines and the mission text without animation.
 - **Verified:** build passes. Locally at desktop and phone widths with no console errors: hero, all five steps of the constellation story and the paper flip, guides section, course rows, closing galaxy; Nova charting a pathway from the hero box (opens Skills, lights 6 stars, chat stays open); add to cart, mock checkout, cart empties; Academy filter and search; Journal pop-up; phone menu. On the live site in Chrome: all eight pages load, a wrong address gives the 404 page, Experience turns on and carries across pages, and the hand-tracking runtime and model load from the live site and run a detection frame.
 - **Not verified:** hand control with a real camera and hand; how the Experience music sounds; Safari and Firefox; a real phone (only a phone-sized window was used).
-- **Known gaps:** dragging the sky is mouse-only, with no keyboard or touch equivalent yet (BRIEF section 4 requires one); pop-ups do not trap keyboard focus; the 2-second toast is short for the hand-control message.
-- **Next:** Vincent reviews the live preview (TODO "To review on the live preview"). Then fix what he finds, close the known gaps, and start the second milestone (a real waitlist) once he picks a newsletter service.
+- **Known gaps, closed the same day:**
+  - The sky can now be moved without a mouse: Shift + arrow keys on the home page, or a sideways swipe on the hero or the closing galaxy on a touch screen (up-and-down still scrolls). The hero hint mentions the keys. Recenter works for all three.
+  - While the cart, checkout or a Journal pop-up is open, Tab stays inside it, and focus returns to where it was on closing.
+  - Messages at the bottom of the screen stay up longer the longer they are (the hand-control message now shows for about 7 seconds, up from 2).
+  - Checked locally with simulated key and touch events, no console errors. Not checked: the swipe on a real touch screen.
+- **Next:** Vincent reviews the live preview (TODO "To review on the live preview"). Then fix what he finds and start the second milestone (a real waitlist) once he picks a newsletter service.
 
 ## 2026-12-03: handoff from the claude.ai prototype
 

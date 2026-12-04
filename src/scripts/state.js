@@ -27,4 +27,4 @@ export const hrefFor = (v) => BASE + (v === 'home' ? '/' : `/${v}/`);
 export function go(v) { if (!VIEWS.includes(v)) return false; if (v !== view()) navigate(hrefFor(v)); return true; }
 
 let tt;
-export function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); }
+export function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), Math.min(10000, Math.max(2200, m.length * 65))); } // longer messages stay up long enough to read
