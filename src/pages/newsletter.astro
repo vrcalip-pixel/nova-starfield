@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { UPDATES } from '../data/site.js';
+---
+<Base view="newsletter" title="Newsletter">
+<section class="page band"><div class="wrap split" style="align-items:start">
+  <div class="card">
+    <h2 style="font-size:32px">Transmissions</h2>
+    <p class="mute">A short weekly letter covering one idea, one tool and one thing to try. Built for busy humans.</p>
+    <form id="nl" data-astro-reload>
+      <div class="field"><label for="nlName">First name</label><input id="nlName" autocomplete="given-name"></div>
+      <div class="field"><label for="nlEmail">Email</label><input id="nlEmail" type="email" required autocomplete="email"></div>
+      <div class="checks" role="group" aria-label="Topics">
+        <label><input type="checkbox" checked value="Educators"> Educators</label>
+        <label><input type="checkbox" value="Builders"> Builders</label>
+        <label><input type="checkbox" value="Leaders"> Leaders</label>
+      </div>
+      <button class="btn p" type="submit">Subscribe</button>
+      <p class="note" id="nlMsg" style="margin-top:12px" role="status">Preview only: sign-ups are not stored yet.</p>
+    </form>
+  </div>
+  <div><h3>School updates</h3><div class="feed" id="feed">{UPDATES.map(([d, t]) => <div class="u"><time>{d}</time><span>{t}</span></div>)}</div><p class="note" style="margin-top:12px">Sample updates.</p></div>
+</div></section>
+</Base>

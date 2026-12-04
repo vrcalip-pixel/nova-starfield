@@ -1,0 +1,93 @@
+---
+// Home: the scroll story. The sky canvas behind it is driven by src/scripts/sky.js,
+// which reads how far each section below has scrolled.
+import Base from '../layouts/Base.astro';
+import Split from '../components/Split.astro';
+import { url } from '../lib/url';
+import { TRACKS, COURSES, SKILLS, SYMBOLS, STORY, PERSONA, money, shapeSVG, avatarSVG } from '../data/site.js';
+
+const mission = 'Machines can draft, summarize and build. What people need now is judgment: knowing what to ask, what to trust, and what only a human should decide. That is what we teach.';
+const ticker = Object.entries(SKILLS).map(([k, [n]]) => {
+  const cs = COURSES.filter((c) => c.sk.includes(k));
+  const lo = Math.min(...cs.map((c) => c.p));
+  return { sym: SYMBOLS[k], n, count: cs.length, from: lo ? 'from $' + lo : 'Free' };
+});
+---
+<Base view="home">
+  <section class="hero" id="hero">
+    <div class="hcopy">
+      <Split tag="h1" text="A new kind of school for people who *think* *with* machines." />
+      <p>Courses, live trainings and skill pathways for the age of human and machine intelligence. You set the direction. The AI helps you get there.</p>
+      <form class="heroask" id="heroAsk" data-astro-reload><input id="heroIn" placeholder="Tell Nova what you want to learn" aria-label="Tell Nova what you want to learn"><button class="btn p" type="submit">Chart my path</button></form>
+      <div class="xrow"><button class="btn xbtn" id="xBtn" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span id="xLbl">Experience</span></button><span class="note" style="color:#d6d2ea">Sound, light and shooting stars. Drag the sky to explore.</span></div>
+    </div>
+    <div class="marq" aria-hidden="true"><div id="marq">{[0, 1].map(() => ticker.map((t) => <span class="tk"><b>{t.sym}</b><span>{t.n}</span><span>{t.count} course{t.count > 1 ? 's' : ''}</span><em>{t.from}</em></span>))}</div></div>
+  </section>
+
+  <section id="story" aria-label="The four tracks">
+    <div class="stage" id="stage">
+      <nav class="idx" id="idx" aria-label="Tracks">{[...TRACKS, 'Your sky'].map((t, i) => <button data-i={i}>{t}</button>)}</nav>
+      <div class="idxline"><i id="idxfill"></i></div>
+      <div id="panels">
+        {STORY.map((s, i) => (
+          <div class="panel" data-i={i}>
+            <span class={`chip ${i > 1 ? 'h' : ''}`}>{TRACKS[i]} constellation</span>
+            <Split text={s.h} style="margin-top:14px" />
+            <p class="mute">{s.p}</p>
+            <ul>{COURSES.filter((c) => c.tr === TRACKS[i]).map((c) => <li><span>{c.t}</span><b>{money(c.p)}</b></li>)}</ul>
+          </div>
+        ))}
+        <div class="panel" data-i="4">
+          <span class="chip">The whole chart</span>
+          <Split text="Your *whole* sky." style="margin-top:14px" />
+          <p class="mute">Every course you finish lights a star. Finish a track and the constellation is yours, with a certificate to prove it.</p>
+          <a class="btn p" href={url('/skills/')}>Map your skills</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mission" id="mission"><p id="mtext">{mission.split(/\s+/).map((w) => <><span class="mw">{w}</span>{' '}</>)}</p></section>
+
+  <section id="guides" aria-label="Meet your guides">
+    <div class="stage gstage">
+      <Split text="Two guides. *Always* on call." />
+      <div class="duo">
+        <figure id="fNova"><div class="gav" id="gNova" set:html={avatarSVG('nova', 4)}></div><figcaption><b>Nova</b>Admissions guide</figcaption></figure>
+        <figure id="fAtlas"><div class="gav" id="gAtlas" set:html={avatarSVG('atlas', 5)}></div><figcaption><b>Atlas</b>Learning coach</figcaption></figure>
+      </div>
+      <p class="bubble" id="bubble" aria-label={`Nova: ${PERSONA.nova.line} Atlas: ${PERSONA.atlas.line}`}></p>
+      <div><button class="btn p" data-open-agent="nova">Talk with Nova</button> <button class="btn" data-open-agent="atlas">Study with Atlas</button></div>
+    </div>
+  </section>
+
+  <section class="band"><div class="wrap cols">
+    <div class="shead"><Split text="Launch courses" /><p class="mute">Short, applied and built around labs. Every course ends with something you made.</p><a class="btn" href={url('/academy/')}>Open the Academy</a><p class="note" style="margin-top:14px">Sample catalog. Titles, prices and lengths are placeholders.</p></div>
+    <div id="rows">
+      {COURSES.map((c) => (
+        <div class="crow rv">
+          <Fragment set:html={shapeSVG(TRACKS.indexOf(c.tr))} />
+          <div><h3>{c.t}</h3><span class="mute">{c.tr} · {c.lv} · {c.wk} weeks</span></div>
+          <div class="act"><span class="price">{money(c.p)}</span><button class="btn" data-add={c.id}>{c.p ? 'Add' : 'Enroll'}</button></div>
+        </div>
+      ))}
+    </div>
+  </div></section>
+
+  <section class="band light"><div class="wrap">
+    <Split text="Built around practice, *not* playback." />
+    <p class="mute">Most online schools sell videos. This one is organized around doing the work, with a guide beside you.</p>
+    <div class="steps">
+      <div class="rv"><h3>Learn</h3><p class="mute">Short modules with an AI coach that explains things your way.</p></div>
+      <div class="rv"><h3>Practice</h3><p class="mute">Labs in real AI tools, plus live studios with practitioners.</p></div>
+      <div class="rv"><h3>Prove</h3><p class="mute">Finish each course with a capstone you can show an employer.</p></div>
+      <div class="rv"><h3>Grow</h3><p class="mute">Watch your constellation fill in as your skills add up.</p></div>
+    </div>
+  </div></section>
+
+  <section class="cta" id="cta">
+    <Split text="Light your *first* star." />
+    <p class="mute">Human + Machine Foundations is free and takes two weeks.</p>
+    <button class="btn p" data-add="hmf">Enroll free</button> <button class="btn" data-open-agent="nova">Ask Nova first</button>
+  </section>
+</Base>

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { SESSIONS } from '../data/site.js';
+---
+<Base view="trainings" title="Live trainings">
+<section class="page band"><div class="wrap">
+  <h2>Live trainings</h2>
+  <p class="mute">Cohort sprints, studios and open sessions. All times are Pacific.</p>
+  <div class="sched" id="sched">
+    {SESSIONS.map((s) => <div class="it"><time>{s.d}<small>{s.w}</small></time><div><h3 style="margin:0 0 4px">{s.t}</h3><span class="mute">{s.k}</span></div><button class="btn" data-add={s.c}>Reserve via course</button></div>)}
+  </div>
+  <p class="note" style="margin-top:16px">Sample schedule. These sessions are placeholders and are not being held.</p>
+</div></section>
+</Base>

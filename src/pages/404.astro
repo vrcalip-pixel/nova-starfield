@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+<Base view="notfound" title="Page not found">
+<section class="page band"><div class="wrap">
+  <h2>That page is off the chart.</h2>
+  <p class="mute">The address may have changed. Head back and pick a direction.</p>
+  <a class="btn p" href={url('/')}>Back to the start</a>
+</div></section>
+</Base>

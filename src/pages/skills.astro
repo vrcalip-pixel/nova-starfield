@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import { SKILLS } from '../data/site.js';
+
+// Lay the skill stars out as four constellations, one per track (same layout as the prototype).
+const CPOS = { Fluency: [230, 170], Builder: [640, 150], Educator: [230, 430], Leader: [640, 420] };
+const by = {};
+Object.entries(SKILLS).forEach(([k, [n, tr]]) => (by[tr] = by[tr] || []).push([k, n]));
+const pts = {}; const lines = []; const names = [];
+Object.entries(by).forEach(([tr, arr]) => {
+  const [cx, cy] = CPOS[tr];
+  arr.forEach(([k], i) => { const a = (i / arr.length) * Math.PI * 2 + tr.length; const r = 70 + (i % 2) * 28; pts[k] = [cx + Math.cos(a) * r * 1.3, cy + Math.sin(a) * r * 0.8]; });
+  arr.forEach(([k], i) => { if (i) lines.push([...pts[arr[i - 1][0]], ...pts[k]]); });
+  names.push([tr, cx, cy + 4]);
+});
+// Fixed pseudo-random background so the map is the same on every build.
+let seed = 20261119; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+const bg = Array.from({ length: 90 }, () => [rnd() * 880, rnd() * 580, rnd() * 1.2, rnd() * 0.6]);
+const stars = Object.entries(pts).map(([k, [x, y]]) => ({ k, x, y, name: SKILLS[k][0], f: SKILLS[k][1] === 'Fluency', dur: 3 + rnd() * 3 }));
+---
+<Base view="skills" title="Skill constellations">
+<section class="page band"><div class="wrap">
+  <h2>Your skill constellations</h2>
+  <p class="mute">Each star is a skill and each constellation is a track. Select a star to see the courses that build it, or ask Nova to chart a pathway and watch it light up here.</p>
+  <div class="split" style="align-items:start">
+    <div class="sky" id="sky">
+      <svg viewBox="0 0 880 580" role="group" aria-label="Skill constellation map">
+        {bg.map(([x, y, r, o]) => <circle cx={x} cy={y} r={r} fill="#fff" opacity={o} />)}
+        {lines.map(([x1, y1, x2, y2]) => <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="rgba(255,198,163,.35)" />)}
+        {names.map(([tr, x, y]) => <text class="cn" x={x} y={y} text-anchor="middle">{tr}</text>)}
+        {stars.map((s) => (
+          <g class="s" data-k={s.k} tabindex="0" role="button" aria-label={s.name}>
+            <circle cx={s.x} cy={s.y} r="22" fill="transparent" />
+            <circle cx={s.x} cy={s.y} r={s.f ? 6 : 4.5} fill={s.f ? '#76f0c9' : '#ece9f6'}><animate attributeName="opacity" values="1;.55;1" dur={`${s.dur}s`} repeatCount="indefinite" /></circle>
+            <text x={s.x} y={s.y + 24} text-anchor="middle">{s.name}</text>
+          </g>
+        ))}
+      </svg>
+    </div>
+    <div class="card skillinfo" id="skillinfo" aria-live="polite"><h3>Select a star</h3><p class="mute">Start with the bright mint stars. They're the foundations every other skill builds on.</p></div>
+  </div>
+  <p class="note" style="margin-top:16px">Sample skills and courses.</p>
+</div></section>
+</Base>

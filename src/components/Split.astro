@@ -1,0 +1,7 @@
+---
+// A headline whose words rise into place one by one. Wrap a word in *asterisks* for the serif italic accent.
+interface Props { text: string; tag?: string; style?: string }
+const { text, tag: Tag = 'h2', style } = Astro.props;
+const words = text.trim().split(/\s+/);
+---
+<Tag data-split style={style}>{words.map((w, i) => (<><span class="w"><span style={`--i:${i}`} class={w.startsWith('*') ? 'serif' : undefined}>{w.replace(/\*/g, '')}</span></span>{i < words.length - 1 ? ' ' : ''}</>))}</Tag>

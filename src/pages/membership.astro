@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { TIERS } from '../data/site.js';
+---
+<Base view="membership" title="Membership">
+<section class="page band"><div class="wrap">
+  <h2>Membership</h2>
+  <p class="mute">Buy single courses, or join to unlock the whole school.</p>
+  <div class="tiers" id="tiers">
+    {TIERS.map((t) => (
+      <div class={`card tier ${t.best ? 'best' : ''}`}>
+        {t.best && <span class="chip" style="align-self:flex-start">Full access</span>}
+        <h3>{t.n}</h3><div class="price" style="font-size:34px">{t.p}</div>
+        <ul>{t.f.map((f) => <li>{f}</li>)}</ul>
+        <div class="row" style="margin-top:14px">
+          {t.id === 'm-nav' ? <button class="btn p" data-add="m-nav">{t.s}</button> : t.id === 'inst' ? <button class="btn" data-open-agent="nova">{t.s}</button> : <button class="btn" data-add="hmf">{t.s}</button>}
+        </div>
+      </div>
+    ))}
+  </div>
+  <p class="note" style="margin-top:20px">Sample tiers and prices. Nothing is for sale yet.</p>
+</div></section>
+</Base>

@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { TRACKS, COURSES, money } from '../data/site.js';
+---
+<Base view="academy" title="The Academy">
+<section class="page band"><div class="wrap">
+  <h2>The Academy</h2>
+  <p class="mute">Applied courses grouped into four tracks. Every course includes labs, a capstone artifact and a verifiable certificate.</p>
+  <input class="search" id="q" type="search" placeholder="Search courses" aria-label="Search courses">
+  <div class="filters" id="filters">{['All', ...TRACKS].map((t) => <button data-f={t} class={t === 'All' ? 'on' : undefined} aria-pressed={t === 'All' ? 'true' : 'false'}>{t}</button>)}</div>
+  <div class="grid" id="catalog">
+    {COURSES.map((c) => (
+      <article class="card" data-track={c.tr} data-text={(c.t + c.d).toLowerCase()}>
+        <div class="meta"><span class={`chip ${c.tr === 'Educator' || c.tr === 'Leader' ? 'h' : ''}`}>{c.tr}</span><span>{c.lv}</span><span>{c.wk} weeks</span></div>
+        <h3>{c.t}</h3><p class="mute" style="margin:0">{c.d}</p>
+        <div class="row"><span class="price">{money(c.p)}</span><button class="btn p" data-add={c.id}>{c.p ? 'Add to cart' : 'Enroll free'}</button></div>
+      </article>
+    ))}
+    <p class="mute" id="noMatch" hidden>No courses match. Try another word, or ask Nova.</p>
+  </div>
+  <p class="note" style="margin-top:20px">Sample catalog. Titles, prices and lengths are placeholders.</p>
+</div></section>
+</Base>

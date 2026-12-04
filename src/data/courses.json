@@ -1,0 +1,10 @@
+[
+  { "id": "hmf", "t": "Human + Machine Foundations", "tr": "Fluency", "lv": "Beginner", "wk": 2, "p": 0, "d": "What AI is, what it is not, and how to work with it safely. Start here.", "sk": ["ai-literacy", "ethics"] },
+  { "id": "prompt", "t": "Prompt Craft and Context Engineering", "tr": "Fluency", "lv": "Beginner", "wk": 3, "p": 149, "d": "Write instructions that get reliable results, and give models the context they need.", "sk": ["prompting", "context"] },
+  { "id": "agents", "t": "Agentic Workflows: Designing AI Teammates", "tr": "Builder", "lv": "Intermediate", "wk": 5, "p": 299, "d": "Design agents that plan, use tools and hand off to humans at the right moments.", "sk": ["agents", "automation", "context"] },
+  { "id": "nocode", "t": "Building No-Code AI Apps", "tr": "Builder", "lv": "Intermediate", "wk": 4, "p": 279, "d": "Ship a working AI app without writing code, from idea to a live link.", "sk": ["automation", "prototyping"] },
+  { "id": "data", "t": "Data Storytelling with AI", "tr": "Builder", "lv": "Beginner", "wk": 3, "p": 179, "d": "Turn messy spreadsheets into clear charts and decisions with AI as your analyst.", "sk": ["data", "prototyping"] },
+  { "id": "teach", "t": "Teaching in the Age of Machines", "tr": "Educator", "lv": "All levels", "wk": 4, "p": 249, "d": "Redesign assignments, assessments and feedback for classrooms where AI is everywhere.", "sk": ["pedagogy", "assessment", "ethics"] },
+  { "id": "gov", "t": "Responsible AI and Governance", "tr": "Leader", "lv": "All levels", "wk": 3, "p": 199, "d": "Policy, risk and trust: build AI guidelines your organization will actually follow.", "sk": ["ethics", "governance"] },
+  { "id": "lead", "t": "Leading Digital Transformation", "tr": "Leader", "lv": "Advanced", "wk": 6, "p": 349, "d": "Plan, fund and lead an AI initiative from pilot to adoption across a team.", "sk": ["strategy", "governance", "change"] }
+]

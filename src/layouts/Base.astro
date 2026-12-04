@@ -1,0 +1,85 @@
+---
+// The one layout every page uses: the sky canvas, top navigation, footer, cart, checkout mock,
+// the guides' chat dock and the Experience controls. The sky, cart and chat are kept alive
+// between pages (transition:persist), so the galaxy never restarts when you move around the site.
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import { url } from '../lib/url';
+import { NAV } from '../data/site.js';
+
+interface Props { view: string; title?: string; description?: string }
+const { view, title, description = 'Nova Starfield: a school for people who think with machines. Courses, live trainings and skill pathways for working alongside AI.' } = Astro.props;
+const pageTitle = title ? `${title} · Nova Starfield` : 'Nova Starfield';
+const href = (v: string) => url(v === 'home' ? '/' : `/${v}/`);
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{pageTitle}</title>
+<meta name="description" content={description}>
+<!-- Preview build with sample content: keep it out of search engines until launch. -->
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href={url('/favicon.svg')}>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<ClientRouter />
+</head>
+<body data-view={view}>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="cosmos" aria-hidden="true" transition:persist="cosmos"></canvas>
+<div id="prog"></div>
+<header><nav class="nav" aria-label="Main">
+  <a class="brand" href={href('home')}><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="5" fill="#76f0c9"/><circle cx="14" cy="14" r="11" fill="none" stroke="#ffc6a3" stroke-width="1.2" stroke-dasharray="2 3"/><circle cx="25" cy="14" r="2" fill="#ffc6a3"/></svg>Nova Starfield</a>
+  <div class="links" id="links">
+    {NAV.map(([v, label]) => <a href={href(v)} class={v === view ? 'on' : undefined} aria-current={v === view ? 'page' : undefined}>{label}</a>)}
+  </div>
+  <button class="btn cartbtn" id="cartOpen" aria-label="Open cart">Cart <b id="cartN">0</b></button>
+  <button class="btn menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+</nav></header>
+
+<main id="main">
+<slot />
+</main>
+
+<footer><div class="wrap">
+  <p class="big">A school for people who <span class="serif">think with</span> machines.</p>
+  <div class="fg">
+    <div><b style="color:var(--ink);font:600 18px 'Space Grotesk'">Nova Starfield</b><p class="note" style="margin-top:8px">Preview build · all content is sample content</p></div>
+    <div><a href={href('academy')}>Academy</a><a href={href('skills')}>Skills</a><a href={href('trainings')}>Live trainings</a></div>
+    <div><a href={href('journal')}>Journal</a><a href={href('newsletter')}>Newsletter</a><a href={href('membership')}>Membership</a></div>
+    <div><a href={href('about')}>The school</a><a href={href('newsletter')}>Updates</a><a href={href('home')}>Home</a></div>
+  </div>
+</div></footer>
+
+<div class="scrim" id="scrim" transition:persist="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart" transition:persist="drawer">
+  <div class="dhead"><h3 style="margin:0">Your cart</h3><button class="x" id="cartClose" aria-label="Close cart">×</button></div>
+  <div class="dbody" id="cartList"></div>
+  <div class="dfoot"><div class="row" style="margin-bottom:14px"><span>Total</span><span class="price" id="cartTotal">$0</span></div><button class="btn p" id="checkout" style="width:100%;justify-content:center">Checkout with Stripe</button></div>
+</aside>
+<div class="modal" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payT" transition:persist="pay"><div class="mbox" id="payBox"></div></div>
+<div class="modal" id="postModal" role="dialog" aria-modal="true" aria-label="Journal post" transition:persist="post"><div class="mbox" id="postBox"></div></div>
+
+<div class="dock" transition:persist="dock">
+  <section class="agent" id="agent" aria-label="AI guide">
+    <div class="ahead"><div class="av" id="agentAv"></div><div class="who"><b id="agentName">Nova</b><span id="agentState">Ready</span></div>
+      <button class="x" id="agentClose" aria-label="Close guide">×</button></div>
+    <div class="personas"><button data-p="nova" class="on">Nova · admissions</button><button data-p="atlas">Atlas · learning coach</button></div>
+    <div class="log" id="log" aria-live="polite"></div>
+    <div class="sugg" id="sugg"></div>
+    <form class="ask" id="askForm" data-astro-reload><input id="askIn" placeholder="Ask anything" aria-label="Message"><button class="ib" type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+  </section>
+  <button class="launch" id="launch" aria-label="Open AI guide"></button>
+</div>
+<div class="xbar" transition:persist="xbar"><button class="btn" id="recenter" type="button" hidden>Recenter</button><button class="btn" id="hfBtn" type="button" hidden aria-pressed="false" aria-describedby="hfNote">Hand control</button><span class="note" id="hfNote" hidden>Optional. Uses your camera; video stays on your device.</span><button class="btn" id="xStop" type="button" hidden>Stop experience</button></div>
+<video id="hfcam" playsinline muted aria-hidden="true" transition:persist="hfcam"></video><div id="hfcursor" aria-hidden="true" transition:persist="hfcursor"></div>
+<div class="toast" id="toast" role="status" transition:persist="toast"></div>
+
+<script>
+  import '../scripts/app.js';
+</script>
+</body>
+</html>
